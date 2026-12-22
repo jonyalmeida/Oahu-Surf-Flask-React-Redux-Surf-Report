@@ -9,7 +9,8 @@ I first built this in 2020. The site it depended on for forecasts later shut dow
 ## What it does
 
 - Opens on the biggest spot that the current swell can reach
-- Shows waves, swell, wind and tide now, plus the next 7 days
+- Shows a map of the island with swell moving in the forecast direction, at a pace set by its period
+- Lets you drag through the next 7 days and watch the map change with the forecast
 - Works out whether wind is offshore or onshore from the direction each beach faces
 - Flags spots that the island shelters from the current swell
 - Saves your favorite spots
@@ -62,4 +63,4 @@ cd web && npm test && npm run build
 - Heights come from an open-ocean model with a grid several miles wide. Waves at the beach will differ, so don't use this for safety decisions.
 - The API has no rate limiting or password reset yet, so it isn't ready for public sign-ups.
 
-MIT License. Forecast data by Open-Meteo, CC BY 4.0.
+MIT License. Forecast data by Open-Meteo, CC BY 4.0. Coastline from [GSHHG](https://www.soest.hawaii.edu/pwessel/gshhg/), LGPL. The mountain shading is an illustration, not survey data.
