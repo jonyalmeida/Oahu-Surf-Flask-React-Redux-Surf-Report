@@ -4,7 +4,7 @@ Live wave, wind and tide forecasts for 17 surf spots around Oahu.
 
 **[Open the live app](https://jonyalmeida.github.io/oahu-surf/)**
 
-I first built this in 2020. The site it depended on for forecasts later shut down, so I rebuilt it in December 2026 with a new data source, a new interface and a safer API. I directed AI coding agents for the rebuild. The original is at the [`original-2020`](../../tree/original-2020) tag.
+I first built this in 2020. The site it depended on for forecasts later shut down, so I rebuilt it in December 2026 with a new data source, a new interface and a safer API. I directed AI coding agents for the rebuild. You can still see [the original](../../tree/ac342d2).
 
 ## What it does
 
