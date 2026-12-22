@@ -20,11 +20,11 @@ class FakeResponse:
 
 class FakeProvider:
     def __init__(self):
-        self.calls, self.down = 0, False
+        self.calls, self.down, self.wind_down = 0, False, False
 
     def __call__(self, url, params, timeout):
         self.calls += 1
-        if self.down:
+        if self.down or (self.wind_down and url == WIND_URL):
             raise requests.ConnectionError
         fields = params["hourly"].split(",")
         hourly = {"time": ["2026-12-22T06:00"], **{f: [1.0] for f in fields}}
@@ -114,6 +114,13 @@ def test_forecast_survives_an_outage_but_not_forever():
     clock.now = 1200
     with pytest.raises(ForecastUnavailable):
         service.all()
+
+
+def test_waves_are_served_without_wind():
+    provider = FakeProvider()
+    provider.wind_down = True
+    spot = ForecastService(get=provider).all()["pipeline"]
+    assert spot["wave_height"] == [1.0] and spot["wind_speed_10m"] == [None]
 
 
 def test_forecast_endpoint_reports_an_outage(app, client):

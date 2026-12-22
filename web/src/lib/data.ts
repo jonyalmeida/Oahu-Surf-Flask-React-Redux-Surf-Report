@@ -25,9 +25,9 @@ export async function loadForecasts(signal: AbortSignal): Promise<Forecasts> {
   };
   const [marine, wind] = await Promise.all([
     get("https://marine-api.open-meteo.com/v1/marine", "length_unit=imperial&hourly=wave_height,swell_wave_height,swell_wave_period,swell_wave_direction,sea_level_height_msl"),
-    get("https://api.open-meteo.com/v1/forecast", `wind_speed_unit=mph&hourly=${WIND.join()}`),
+    get("https://api.open-meteo.com/v1/forecast", `wind_speed_unit=mph&hourly=${WIND.join()}`).catch(() => null), // Waves matter most, so show them even without wind.
   ]);
-  return Object.fromEntries(SPOTS.map((spot, i) => [spot.id, { ...marine[i].hourly, ...Object.fromEntries(WIND.map((k) => [k, wind[i].hourly[k]])) }]));
+  return Object.fromEntries(SPOTS.map((spot, i) => [spot.id, { ...marine[i].hourly, ...Object.fromEntries(WIND.map((k) => [k, wind?.[i].hourly[k] ?? marine[i].hourly.time.map(() => null)])) }]));
 }
 
 const KEY = "oahu-surf-favorites";

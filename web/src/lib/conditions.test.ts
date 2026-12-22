@@ -33,9 +33,12 @@ describe("forecast", () => {
     expect(honoluluHour(new Date("2026-12-22T10:05:00Z"))).toBe("2026-12-22T00:00");
   });
   it("reads one hour", () => {
-    expect(conditionsAt(pipeline, sample, "2026-12-22T05:00")).toMatchObject({ wave: 4.5, windType: "Offshore", reaches: true, tide: "Rising" });
+    expect(conditionsAt(pipeline, sample, "2026-12-22T05:00")).toMatchObject({ wave: 4.5, wind: { type: "Offshore" }, reaches: true, tide: "Rising" });
     expect(conditionsAt(pipeline, sample, "2030-01-01T00:00")).toBeNull();
     expect(conditionsAt(pipeline, { ...sample, wave_height: fill(null) }, time[5]!)).toBeNull();
+  });
+  it("still shows waves when wind data is missing", () => {
+    expect(conditionsAt(pipeline, { ...sample, wind_speed_10m: fill(null) }, time[5]!)).toMatchObject({ wave: 4.5, wind: null });
   });
   it("summarizes daylight hours only", () => {
     expect(days(pipeline, sample)).toEqual([{ date: "2026-12-22", low: 4.6, high: 5.8, period: 14, wind: "Offshore" }]);

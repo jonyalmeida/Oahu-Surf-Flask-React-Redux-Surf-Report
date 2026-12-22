@@ -50,7 +50,12 @@ class ForecastService:
             "forecast_days": 7,
         }
         marine = self._request(MARINE_URL, {**shared, "hourly": MARINE_FIELDS, "length_unit": "imperial"})
-        wind = self._request(WIND_URL, {**shared, "hourly": WIND_FIELDS, "wind_speed_unit": "mph"})
+        try:
+            wind = self._request(WIND_URL, {**shared, "hourly": WIND_FIELDS, "wind_speed_unit": "mph"})
+        except (requests.RequestException, ValueError):
+            # Waves matter most, so serve them even without wind.
+            blank = [None] * len(marine[0]["hourly"]["time"])
+            wind = [{"hourly": {k: blank for k in WIND_FIELDS.split(",")}}] * len(SPOTS)
         return {
             spot["id"]: {**marine[i]["hourly"], **{k: wind[i]["hourly"][k] for k in WIND_FIELDS.split(",")}}
             for i, spot in enumerate(SPOTS)

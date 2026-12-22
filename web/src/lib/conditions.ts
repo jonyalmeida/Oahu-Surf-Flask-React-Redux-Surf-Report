@@ -46,17 +46,17 @@ export function honoluluHour(now = new Date()) {
   return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:00`;
 }
 
-export interface Now { wave: number; swell: number; period: number; swellFrom: number; wind: number; windFrom: number; windType: Wind; reaches: boolean; tide: "Rising" | "Falling" | null }
+export interface Now { wave: number; swell: number; period: number; swellFrom: number; wind: { mph: number; from: number; type: Wind } | null; reaches: boolean; tide: "Rising" | "Falling" | null }
 
 export function conditionsAt(spot: Spot, h: Hourly, hour: string): Now | null {
   const i = h.time.indexOf(hour);
   if (i < 0) return null;
   const [wave, swell, period, swellFrom, wind, windFrom] = [h.wave_height, h.swell_wave_height, h.swell_wave_period, h.swell_wave_direction, h.wind_speed_10m, h.wind_direction_10m].map((v) => v[i]);
-  if (wave == null || swell == null || period == null || swellFrom == null || wind == null || windFrom == null) return null;
+  if (wave == null || swell == null || period == null || swellFrom == null) return null;
   const [level, next] = [h.sea_level_height_msl[i], h.sea_level_height_msl[i + 1]];
   return {
-    wave, swell, period, swellFrom, wind, windFrom,
-    windType: windType(spot.facing, windFrom, wind),
+    wave, swell, period, swellFrom,
+    wind: wind == null || windFrom == null ? null : { mph: wind, from: windFrom, type: windType(spot.facing, windFrom, wind) },
     reaches: swellReaches(spot.facing, swellFrom),
     tide: level == null || next == null ? null : next >= level ? "Rising" : "Falling",
   };

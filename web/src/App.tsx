@@ -82,7 +82,7 @@ function Group({ title, spots, now, current, mine }: { mine?: boolean; title: st
     <div className={mine ? "group mine" : "group"}><h2>{title}</h2><ul>{spots.map((s) => {
       const n = now(s);
       return <li key={s.id}><a href={`#${s.id}`} aria-current={s.id === current || undefined}>
-        <span>{s.name}<small>{n ? `${n.windType} wind${n.reaches ? "" : ", sheltered"}` : "No data"}</small></span>
+        <span>{s.name}<small>{n ? [n.wind && `${n.wind.type} wind`, !n.reaches && "Sheltered"].filter(Boolean).join(", ").replace(", S", ", s") || "Wind unknown" : "No data"}</small></span>
         <b>{n ? <>{ft(n.wave)}<i> ft</i></> : "–"}</b>
       </a></li>;
     })}</ul></div>
@@ -104,7 +104,7 @@ function Detail({ spot, now, data, today, favorite, onFavorite }: { spot: Spot; 
           <dl>
             <div><dt>Swell</dt><dd>{ft(now.swell)} ft at {Math.round(now.period)} s</dd></div>
             <div><dt>From</dt><dd><Arrow from={now.swellFrom} />{compass(now.swellFrom)}{now.reaches ? "" : ", mostly blocked here"}</dd></div>
-            <div><dt>Wind</dt><dd><Arrow from={now.windFrom} />{Math.round(now.wind)} mph {compass(now.windFrom)}, {now.windType.toLowerCase()}</dd></div>
+            <div><dt>Wind</dt><dd>{now.wind ? <><Arrow from={now.wind.from} />{Math.round(now.wind.mph)} mph {compass(now.wind.from)}, {now.wind.type.toLowerCase()}</> : "Unavailable right now"}</dd></div>
             <div><dt>Tide</dt><dd>{now.tide ?? "Unknown"}</dd></div>
           </dl>
         </> : <p className="big"><span>No reading for this hour</span></p>}

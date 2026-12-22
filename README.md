@@ -26,7 +26,7 @@ The live app is static: it gets forecasts straight from [Open-Meteo](https://ope
 
 Some decisions worth a look:
 
-- **One cached forecast for every spot.** Two upstream requests cover all 17 spots for 30 minutes. If Open-Meteo is down, the API keeps serving the last good forecast for up to 6 hours, then says it's unavailable. See [`forecast.py`](api/surf/forecast.py).
+- **One cached forecast for every spot.** Two upstream requests cover all 17 spots for 30 minutes. If Open-Meteo is down, the API keeps serving the last good forecast for up to 6 hours, then says it's unavailable. If only the wind data fails, waves still show. See [`forecast.py`](api/surf/forecast.py).
 - **The session decides who you are.** The 2020 version trusted a user ID sent by the browser. Now favorites always belong to the signed-in user.
 - **Everything runs on Honolulu time**, wherever you open it.
 
