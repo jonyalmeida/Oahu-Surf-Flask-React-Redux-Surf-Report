@@ -1,53 +1,65 @@
-# Welcome to Oahu Surf!
-**Get surf forecast for your favorite Oahu surf spots.**
-an app by:
-- Jony Almeida
-# App Description
--   An easy to use app that gets surf forecast for your favorite spots quickly.
--   Intuitive and interactive React with Redux UI.
--   Post and share Live Photos and Videos of surf conditions with your friends.
--   Live surf reports and weather conditions.
-# User Stories
--   As a user of Oahu Surf, I would like to view up to date surf forecast around Oahu.
--   As a user of Oahu Surf, I would like for surf, wind and tide information to be promptly displayed.
--   As a user of Oahu Surf, I would like the app to be easy and intuitive to navigate and find wanted information.
--   As a user of Oahu Surf, I would like to keep a list of favorite surf spots and have quick access to those surf reports.
--   As a user of Oahu Surf, I would like to view the surf forecast and swell trends for the next few days.
--   As a user of Oahu Surf, I would like to keep post photos and videos of the surf.
-# Technologies
--   Frontend UI engine: React with Redux
--   Backend server: Python Django
--   RDBMS: PostgresSQL v12
--   ORM: SQLAlchemy 
-# Define Database Functionality + Input Data
-1.  Store user information.
-2.  Store user's favorite surf spots. 
-3.  Store a list of surf locations.
-# Define Models
-## USER 
--   username => string (40) / not null / unique
--   email => string (255) / not null / unique
--   hashed_password => string()128 / not null
-## SURF SPOTS
--  name => string (255) / not null / unique
--  endpoint_info => string (255) / not null / unique
-## FAVORITE SURF SPOTS
--   surfspot_id => integer / not null
--   user_id => integer / not null
-# APIs CRUD Operations
-- /user/
-			/login
-			/logout
-			/register
-			/< id >/favorites
-			/< id >/favorites/add
-			/< id >/favorites/remove
-# UI Layout
--  Single page React app
--  State Management with Redux
-# Tools
--   VS Code
--   Firefox Dev Edition
--   GitHub
--   Coffee
--   Surfboard!
+# Oahu Surf
+
+Live wave, wind and tide forecasts for 17 surf spots around Oahu.
+
+**[Open the live app](https://jonyalmeida.github.io/oahu-surf/)**
+
+I first built this in 2020. The site it depended on for forecasts later shut down, so I rebuilt it in December 2026 with a new data source, a new interface and a safer API. I directed AI coding agents for the rebuild. The original is at the [`original-2020`](../../tree/original-2020) tag.
+
+## What it does
+
+- Opens on the biggest spot that the current swell can reach
+- Shows waves, swell, wind and tide now, plus the next 7 days
+- Works out whether wind is offshore or onshore from the direction each beach faces
+- Flags spots that the island shelters from the current swell
+- Saves your favorite spots
+
+## How it works
+
+| Part | Stack |
+|---|---|
+| `web/` | React, TypeScript, Vite |
+| `api/` | Python, Flask, SQLAlchemy, PostgreSQL or SQLite |
+| `shared/spots.json` | Spot locations used by both |
+
+The live app is static: it gets forecasts straight from [Open-Meteo](https://open-meteo.com/) and keeps favorites in your browser. The Flask API is optional. It adds accounts, favorites that follow you between devices, and one shared forecast cache.
+
+Some decisions worth a look:
+
+- **One cached forecast for every spot.** Two upstream requests cover all 17 spots for 30 minutes. If Open-Meteo is down, the API keeps serving the last good forecast for up to 6 hours, then says it's unavailable. See [`forecast.py`](api/surf/forecast.py).
+- **The session decides who you are.** The 2020 version trusted a user ID sent by the browser. Now favorites always belong to the signed-in user.
+- **Everything runs on Honolulu time**, wherever you open it.
+
+## Run it
+
+Web app only:
+
+```sh
+cd web && npm install && npm run dev
+```
+
+With accounts:
+
+```sh
+cd api && python -m venv .venv && . .venv/bin/activate && pip install -e '.[dev]'
+export SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
+export DATABASE_URL=sqlite:///surf.db COOKIE_SECURE=0
+flask --app surf run
+
+# in another terminal
+cd web && VITE_USE_API=1 npm run dev
+```
+
+## Test it
+
+```sh
+cd api && python -m pytest
+cd web && npm test && npm run build
+```
+
+## Limits
+
+- Heights come from an open-ocean model with a grid several miles wide. Waves at the beach will differ, so don't use this for safety decisions.
+- The API has no rate limiting or password reset yet, so it isn't ready for public sign-ups.
+
+MIT License. Forecast data by Open-Meteo, CC BY 4.0.

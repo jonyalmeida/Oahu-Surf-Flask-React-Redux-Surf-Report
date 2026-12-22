@@ -1,0 +1,21 @@
+[project]
+name = "oahu-surf-api"
+version = "2.0.0"
+requires-python = ">=3.11"
+dependencies = [
+  "flask>=3.0",
+  "flask-login>=0.6.3",
+  "flask-sqlalchemy>=3.1",
+  "psycopg[binary]>=3.2",
+  "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["surf"]

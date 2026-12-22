@@ -1,0 +1,19 @@
+[
+  {"id":"mokuleia","name":"Mokuleia","shore":"North","lat":21.582,"lon":-158.19,"facing":350},
+  {"id":"haleiwa","name":"Haleiwa","shore":"North","lat":21.597,"lon":-158.11,"facing":320},
+  {"id":"waimea","name":"Waimea Bay","shore":"North","lat":21.642,"lon":-158.067,"facing":310},
+  {"id":"pipeline","name":"Pipeline","shore":"North","lat":21.665,"lon":-158.054,"facing":320},
+  {"id":"sunset","name":"Sunset Beach","shore":"North","lat":21.68,"lon":-158.043,"facing":325},
+  {"id":"tracks","name":"Tracks","shore":"West","lat":21.354,"lon":-158.133,"facing":255},
+  {"id":"maili","name":"Maili Point","shore":"West","lat":21.415,"lon":-158.181,"facing":255},
+  {"id":"makaha","name":"Makaha","shore":"West","lat":21.476,"lon":-158.222,"facing":265},
+  {"id":"ewa","name":"Ewa Beach","shore":"South","lat":21.31,"lon":-158.008,"facing":190},
+  {"id":"sand-island","name":"Sand Island","shore":"South","lat":21.298,"lon":-157.888,"facing":190},
+  {"id":"kaisers","name":"Kaisers","shore":"South","lat":21.28,"lon":-157.843,"facing":205},
+  {"id":"diamond-head","name":"Diamond Head","shore":"South","lat":21.253,"lon":-157.806,"facing":185},
+  {"id":"china-walls","name":"China Walls","shore":"South","lat":21.26,"lon":-157.711,"facing":190},
+  {"id":"sandys","name":"Sandy Beach","shore":"East","lat":21.284,"lon":-157.672,"facing":135},
+  {"id":"makapuu","name":"Makapuu","shore":"East","lat":21.313,"lon":-157.659,"facing":75},
+  {"id":"north-beach","name":"North Beach","shore":"East","lat":21.462,"lon":-157.764,"facing":30},
+  {"id":"goat-island","name":"Goat Island","shore":"East","lat":21.657,"lon":-157.918,"facing":50}
+]
